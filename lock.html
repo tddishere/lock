@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locked Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .lock {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 250px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 36px;
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lock">🔒</div>
+
+        <input type="text" id="codeInput" placeholder="Enter code">
+        <button onclick="checkCode()">Unlock</button>
+
+        <div id="result">100,000,000,014</div>
+    </div>
+
+    <script>
+        function checkCode() {
+            const code = document.getElementById("codeInput").value;
+
+            if (code === "ampharos") {
+                document.querySelector(".lock").textContent = "🔓";
+                document.getElementById("result").style.display = "block";
+            } else {
+                location.reload();
+            }
+        }
+
+        document.getElementById("codeInput").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                checkCode();
+            }
+        });
+    </script>
+</body>
+</html>
